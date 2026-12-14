@@ -2208,7 +2208,10 @@
       "receiving": "Saving…",
       "detail": {
         "notAvailable": "N/A",
-        "personalInfo": "Personal Information",
+        "personalInfo": "Personal details",
+        "applicantDetails": "Applicant details",
+        "identityDetails": "Identity",
+        "previousAcademic": "Previous academic details",
         "contactInfo": "Contact Information",
         "emergencyContact": "Emergency Contact",
         "documents": "Documents",

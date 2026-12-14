@@ -3288,6 +3288,34 @@ export default function ViewApplication() {
                   {application?.place_of_birth || t('admissions.viewApplication.detail.notAvailable')}
                 </p>
               </div>
+              {(() => {
+                const identity = [
+                  [t('applyForm.fields.title'), application?.title ? t(`applyForm.titles.${application.title}`, application.title) : null],
+                  [t('applyForm.fields.race'), application?.race],
+                  [t('applyForm.fields.idType'), application?.id_type ? t(`applyForm.idTypes.${application.id_type}`, application.id_type) : null],
+                  [t('applyForm.fields.idNumber'), application?.id_number],
+                  [t('applyForm.fields.idIssueCountry'), application?.id_issue_country ? getNationalityLabel(application.id_issue_country, isArabicLayout) : null],
+                  [t('applyForm.fields.idIssueDate'), application?.id_issue_date ? formatViewDate(application.id_issue_date) : null],
+                  [t('applyForm.fields.idExpiryDate'), application?.id_expiry_date ? formatViewDate(application.id_expiry_date) : null],
+                  [t('applyForm.fields.homePhone'), application?.home_phone],
+                ].filter(([, value]) => value)
+                if (!identity.length) return null
+                return (
+                  <>
+                    <h3 className={`col-span-full mt-2 border-t border-[#eef2f9] pt-4 text-sm font-extrabold text-[#1a3a6b] ${alignStart}`}>
+                      {t('admissions.viewApplication.detail.identityDetails')}
+                    </h3>
+                    {identity.map(([label, value]) => (
+                      <div key={label}>
+                        <label className={`block text-xs font-semibold text-slate-500 mb-1 ${alignStart}`}>{label}</label>
+                        <p className={`text-gray-900 ${alignStart}`} dir={label === t('applyForm.fields.homePhone') ? 'ltr' : undefined}>
+                          {value}
+                        </p>
+                      </div>
+                    ))}
+                  </>
+                )
+              })()}
             </div>
           </div> 
 
@@ -3420,7 +3448,7 @@ export default function ViewApplication() {
               {isArabicLayout ? (
                 <>
                   <h2 className={`text-base font-extrabold text-[#1a3a6b] ${alignStart}`}>
-                    {t('admissions.viewApplication.detail.academicInfo')}
+                    {t('admissions.viewApplication.detail.previousAcademic')}
                   </h2>
                   <GraduationCap className="w-5 h-5 text-[#c8a84b] shrink-0" />
                 </>
@@ -3428,49 +3456,55 @@ export default function ViewApplication() {
                 <>
                   <GraduationCap className="w-5 h-5 text-[#c8a84b] shrink-0" />
                   <h2 className={`text-base font-extrabold text-[#1a3a6b] ${alignStart}`}>
-                    {t('admissions.viewApplication.detail.academicInfo')}
+                    {t('admissions.viewApplication.detail.previousAcademic')}
                   </h2>
                 </>
               )}
               {verifyButton('academic')}
             </div>
             <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div>
-                <label className={`block text-xs font-semibold text-slate-500 mb-1 ${alignStart}`}>
-                  {t('admissions.viewApplication.detail.highSchool')}
-                </label>
-                <p className={`text-gray-900 ${alignStart}`}>
-                  {application?.high_school_name || t('admissions.viewApplication.detail.notAvailable')}
-                </p>
-              </div>
-              <div>
-                <label className={`block text-xs font-semibold text-slate-500 mb-1 ${alignStart}`}>
-                  {t('admissions.viewApplication.detail.graduationYear')}
-                </label>
-                <p className={`text-gray-900 ${alignStart}`}>
-                  {application?.graduation_year || t('admissions.viewApplication.detail.notAvailable')}
-                </p>
-              </div>
-              <div>
-                <label className={`block text-xs font-semibold text-slate-500 mb-1 ${alignStart}`}>
-                  {t('admissions.viewApplication.detail.gpa')}
-                </label>
-                <p className={`text-gray-900 ${alignStart}`}>
-                  {application?.gpa || t('admissions.viewApplication.detail.notAvailable')}
-                </p>
-              </div>
-              <div>
-                <label className={`block text-xs font-semibold text-slate-500 mb-1 ${alignStart}`}>
-                  {t('admissions.viewApplication.detail.certificateType')}
-                </label>
-                <p className={`text-gray-900 ${alignStart}`}>
-                  {application?.certificate_type || t('admissions.viewApplication.detail.notAvailable')}
-                </p>
-              </div>
+              {[
+                [t('admissions.viewApplication.detail.highSchool'), application?.high_school_name || t('admissions.viewApplication.detail.notAvailable')],
+                [t('admissions.viewApplication.detail.graduationYear'), application?.graduation_year || t('admissions.viewApplication.detail.notAvailable')],
+                [t('admissions.viewApplication.detail.gpa'), application?.gpa || t('admissions.viewApplication.detail.notAvailable')],
+                [t('admissions.viewApplication.detail.certificateType'), application?.certificate_type || t('admissions.viewApplication.detail.notAvailable')],
+                [
+                  t('applyForm.fields.educationCountry'),
+                  application?.high_school_country ? getNationalityLabel(application.high_school_country, isArabicLayout) : null,
+                ],
+                [
+                  t('applyForm.fields.highestEducationLevel'),
+                  application?.highest_education_level
+                    ? t(`applyForm.educationLevels.${application.highest_education_level}`, application.highest_education_level)
+                    : null,
+                ],
+                [t('applyForm.fields.specialization'), application?.specialization],
+                [
+                  t('applyForm.fields.languageOfStudy'),
+                  application?.language_of_study
+                    ? t(`applyForm.languages.${application.language_of_study}`, application.language_of_study)
+                    : null,
+                ],
+                [
+                  t('applyForm.fields.languageCertificateName'),
+                  application?.language_certificate_name
+                    ? `${t(`applyForm.languageCertificates.${application.language_certificate_name}`, application.language_certificate_name)}${
+                        application?.language_certificate_result ? ` — ${application.language_certificate_result}` : ''
+                      }`
+                    : null,
+                ],
+              ]
+                .filter(([, value]) => value)
+                .map(([label, value]) => (
+                  <div key={label}>
+                    <label className={`block text-xs font-semibold text-slate-500 mb-1 ${alignStart}`}>{label}</label>
+                    <p className={`text-gray-900 ${alignStart}`}>{value}</p>
+                  </div>
+                ))}
             </div>
           </div>
 
-          {/* Application form details (simplified public form) */}
+          {/* What they applied for */}
           {(() => {
             const rows = [
               [
@@ -3479,12 +3513,14 @@ export default function ViewApplication() {
                   ? t(`applyForm.degreeLevels.${application.majors.degree_level}`, application.majors.degree_level)
                   : null,
               ],
+              [t('admissions.viewApplication.detail.college'), nameOf(application?.colleges) !== '—' ? nameOf(application?.colleges) : null],
+              [t('admissions.viewApplication.detail.major'), nameOf(application?.majors) !== '—' ? nameOf(application?.majors) : null],
+              [t('applyForm.fields.workload'), application?.study_type ? t(`applyForm.workload.${application.study_type}`, application.study_type) : null],
               [
                 t('applyForm.fields.faculty2'),
                 secondChoiceCollege ? getLocalizedName(secondChoiceCollege, isArabicLayout) || secondChoiceCollege.name_en : null,
               ],
               [t('applyForm.fields.secondChoice'), secondChoiceMajor ? getLocalizedName(secondChoiceMajor, isArabicLayout) || secondChoiceMajor.name_en : null],
-              [t('applyForm.fields.workload'), application?.study_type ? t(`applyForm.workload.${application.study_type}`, application.study_type) : null],
               [
                 t('applyForm.fields.isFormerStudent'),
                 application?.is_former_student == null
@@ -3494,37 +3530,6 @@ export default function ViewApplication() {
                     : t('registerApplication.fields.no'),
               ],
               [t('applyForm.fields.matricNo'), application?.is_former_student ? application?.matric_no || '—' : null],
-              [
-                t('applyForm.fields.educationCountry'),
-                application?.high_school_country ? getNationalityLabel(application.high_school_country, isArabicLayout) : null,
-              ],
-              [
-                t('applyForm.fields.highestEducationLevel'),
-                application?.highest_education_level
-                  ? t(`applyForm.educationLevels.${application.highest_education_level}`, application.highest_education_level)
-                  : null,
-              ],
-              [t('applyForm.fields.specialization'), application?.specialization],
-              [
-                t('applyForm.fields.languageOfStudy'),
-                application?.language_of_study ? t(`applyForm.languages.${application.language_of_study}`, application.language_of_study) : null,
-              ],
-              [
-                t('applyForm.fields.languageCertificateName'),
-                application?.language_certificate_name
-                  ? `${t(`applyForm.languageCertificates.${application.language_certificate_name}`, application.language_certificate_name)}${
-                      application?.language_certificate_result ? ` — ${application.language_certificate_result}` : ''
-                    }`
-                  : null,
-              ],
-              [t('applyForm.fields.title'), application?.title ? t(`applyForm.titles.${application.title}`, application.title) : null],
-              [t('applyForm.fields.race'), application?.race],
-              [t('applyForm.fields.idType'), application?.id_type ? t(`applyForm.idTypes.${application.id_type}`, application.id_type) : null],
-              [t('applyForm.fields.idNumber'), application?.id_number],
-              [t('applyForm.fields.idIssueCountry'), application?.id_issue_country ? getNationalityLabel(application.id_issue_country, isArabicLayout) : null],
-              [t('applyForm.fields.idIssueDate'), application?.id_issue_date ? formatViewDate(application.id_issue_date) : null],
-              [t('applyForm.fields.idExpiryDate'), application?.id_expiry_date ? formatViewDate(application.id_expiry_date) : null],
-              [t('applyForm.fields.homePhone'), application?.home_phone],
               [
                 t('applyForm.fields.referralSource'),
                 application?.referral_source ? t(`applyForm.referralSources.${application.referral_source}`, application.referral_source) : null,
@@ -3539,7 +3544,7 @@ export default function ViewApplication() {
                   {isArabicLayout ? (
                     <>
                       <h2 className={`text-base font-extrabold text-[#1a3a6b] ${alignStart}`}>
-                        {t('admissions.viewApplication.detail.applicationDetails', 'Application form details')}
+                        {t('admissions.viewApplication.detail.applicantDetails')}
                       </h2>
                       <FileText className="w-5 h-5 text-[#c8a84b] shrink-0" />
                     </>
@@ -3547,7 +3552,7 @@ export default function ViewApplication() {
                     <>
                       <FileText className="w-5 h-5 text-[#c8a84b] shrink-0" />
                       <h2 className={`text-base font-extrabold text-[#1a3a6b] ${alignStart}`}>
-                        {t('admissions.viewApplication.detail.applicationDetails', 'Application form details')}
+                        {t('admissions.viewApplication.detail.applicantDetails')}
                       </h2>
                     </>
                   )}
