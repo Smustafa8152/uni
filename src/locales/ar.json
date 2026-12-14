@@ -2995,7 +2995,10 @@
       "receiving": "جارٍ الحفظ…",
       "detail": {
         "notAvailable": "غير متوفر",
-        "personalInfo": "المعلومات الشخصية",
+        "personalInfo": "البيانات الشخصية",
+        "applicantDetails": "بيانات التقديم",
+        "identityDetails": "بيانات الهوية",
+        "previousAcademic": "المؤهلات السابقة",
         "contactInfo": "معلومات الاتصال",
         "emergencyContact": "جهة اتصال للطوارئ",
         "documents": "المستندات",
